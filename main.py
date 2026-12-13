@@ -27,11 +27,19 @@ Base 9: patchouli 2, vetiver 1, vanilla 2, white musk 4.
 """
 
 
+NOTES = (
+    "Sicilian orange", "bergamot", "May rose", "jasmine", "lychee",
+    "patchouli", "vetiver", "vanilla", "white musk",
+)
+
+
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     text = ENTRY if ENTRY.endswith("\n") else ENTRY + "\n"
     assert 1 <= len(text) <= 800, len(text)
+    missing = [note for note in NOTES if note not in text]
+    assert not missing, missing
     (out_dir / "entry.txt").write_text(text, encoding="utf-8")
     print(f"wrote {len(text)} chars to {out_dir / 'entry.txt'}")
 
